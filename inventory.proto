@@ -1,0 +1,6 @@
+syntax = "proto3";
+package inventory;
+option go_package = "github.com/BalaK-Dev/go-grpc-backend/pb";
+service Inventory { rpc Reserve(Reservation) returns (Stock); }
+message Reservation { string sku = 1; int32 quantity = 2; }
+message Stock { int32 remaining = 1; }
