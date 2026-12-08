@@ -1,0 +1,27 @@
+# Example deployment: build and publish the image, then replace the image reference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-grpc-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-grpc-backend
+  template:
+    metadata:
+      labels:
+        app: go-grpc-backend
+    spec:
+      containers:
+        - name: app
+          image: go-grpc-backend:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 50051
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
